@@ -10,7 +10,7 @@ type PhysicalDiskPartition struct {
 	// 分区名，磁盘分区名称
 	Partition *string `json:"Partition"`
 	// 大小，单位GiB
-	Size *int `json:"Size"`
+	Size *int64 `json:"Size"`
 	// 已用大小，单位GiB
-	Used *int `json:"Used"`
+	Used *int64 `json:"Used"`
 }

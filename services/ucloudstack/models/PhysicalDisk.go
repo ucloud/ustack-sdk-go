@@ -24,7 +24,7 @@ type PhysicalDisk struct {
 	// 设备序列号，磁盘设备序列号
 	SerialNumber *string `json:"SerialNumber"`
 	// 磁盘大小，单位GiB
-	Size *int `json:"Size"`
+	Size *int64 `json:"Size"`
 	// WWID（全球唯一磁盘标识符），磁盘全局唯一标识
 	WWID *string `json:"WWID"`
 }
