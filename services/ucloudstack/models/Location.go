@@ -18,7 +18,7 @@ type Location struct {
 	// 磁盘序列号，用于标识唯一标识
 	SerialNumber *string `json:"SerialNumber"`
 	// 磁盘大小，单位GiB
-	Size *int `json:"Size"`
+	Size *int64 `json:"Size"`
 	// 磁盘插槽号，磁盘所在插槽号
 	Slot *string `json:"Slot"`
 	// 磁盘状态，用于标识当前状态

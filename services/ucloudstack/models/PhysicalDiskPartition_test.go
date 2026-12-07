@@ -28,3 +28,40 @@ func TestPhysicalDiskSizesLargerThan32BitInteger(t *testing.T) {
 		t.Fatalf("partition Used = %v, want %d", partition.Used, capacity)
 	}
 }
+
+func TestOtherCapacityFieldsLargerThan32BitInteger(t *testing.T) {
+	// 验证其他服务端 64 位容量字段可以解析超出 32 位整数范围的值。
+	const capacity int64 = 477711302656
+
+	var osd OSDStat
+	if err := json.Unmarshal([]byte(`{"Size":477711302656,"Used":477711302656}`), &osd); err != nil {
+		t.Fatalf("unmarshal OSD response: %v", err)
+	}
+	if osd.Size == nil || *osd.Size != capacity || osd.Used == nil || *osd.Used != capacity {
+		t.Fatalf("OSD capacities = (%v, %v), want (%d, %d)", osd.Size, osd.Used, capacity, capacity)
+	}
+
+	var logicalVolume LogicalVolume
+	if err := json.Unmarshal([]byte(`{"LVMSize":477711302656}`), &logicalVolume); err != nil {
+		t.Fatalf("unmarshal logical volume response: %v", err)
+	}
+	if logicalVolume.LVMSize == nil || *logicalVolume.LVMSize != capacity {
+		t.Fatalf("logical volume size = %v, want %d", logicalVolume.LVMSize, capacity)
+	}
+
+	var file FileInfo
+	if err := json.Unmarshal([]byte(`{"Size":477711302656}`), &file); err != nil {
+		t.Fatalf("unmarshal file response: %v", err)
+	}
+	if file.Size == nil || *file.Size != capacity {
+		t.Fatalf("file size = %v, want %d", file.Size, capacity)
+	}
+
+	var location Location
+	if err := json.Unmarshal([]byte(`{"Size":477711302656}`), &location); err != nil {
+		t.Fatalf("unmarshal disk location response: %v", err)
+	}
+	if location.Size == nil || *location.Size != capacity {
+		t.Fatalf("location size = %v, want %d", location.Size, capacity)
+	}
+}

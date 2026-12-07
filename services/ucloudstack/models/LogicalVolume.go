@@ -8,7 +8,7 @@ type LogicalVolume struct {
 	// 逻辑卷路径，逻辑卷设备路径
 	LVDMPath *string `json:"LVDMPath"`
 	// 逻辑卷大小，逻辑卷容量
-	LVMSize *int `json:"LVMSize"`
+	LVMSize *int64 `json:"LVMSize"`
 	// 逻辑卷名，逻辑卷名称
 	LVName *string `json:"LVName"`
 	// 逻辑卷标签，逻辑卷标签信息
