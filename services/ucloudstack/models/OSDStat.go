@@ -16,11 +16,11 @@ type OSDStat struct {
 	// OSD名称，OSD显示名称
 	OSDName *string `json:"OSDName"`
 	// 大小，OSD容量大小
-	Size *int `json:"Size"`
+	Size *int64 `json:"Size"`
 	// 状态，OSD当前状态
 	Status *string `json:"Status"`
 	// 存储类型，用于标识存储类型
 	StorageType *string `json:"StorageType"`
 	// 使用量，已使用容量
-	Used *int `json:"Used"`
+	Used *int64 `json:"Used"`
 }

@@ -14,5 +14,5 @@ type FileInfo struct {
 	// 文件名，文件或目录的名称
 	Name *string `json:"Name"`
 	// 文件大小，单位：字节
-	Size *int `json:"Size"`
+	Size *int64 `json:"Size"`
 }

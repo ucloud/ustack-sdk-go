@@ -18,7 +18,7 @@ type OSMediaInfoV2 struct {
 	// 错误信息
 	ErrorMessage *string `json:"ErrorMessage"`
 	// 文件大小(字节)
-	FileSize *int `json:"FileSize"`
+	FileSize *int64 `json:"FileSize"`
 	// 镜像ID
 	ImageID *string `json:"ImageID"`
 	// 是否默认系统镜像
