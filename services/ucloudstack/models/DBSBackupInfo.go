@@ -40,7 +40,7 @@ type DBSBackupInfo struct {
 	// 分片数，备份源实例分片数
 	ShardCount *int `json:"ShardCount"`
 	// 备份大小，备份文件大小
-	Size *int `json:"Size"`
+	Size *int64 `json:"Size"`
 	// 源存储集群，备份源存储集群类型
 	SrcDiskSetType *string `json:"SrcDiskSetType"`
 	// 源磁盘空间，备份源磁盘空间

@@ -65,3 +65,24 @@ func TestOtherCapacityFieldsLargerThan32BitInteger(t *testing.T) {
 		t.Fatalf("location size = %v, want %d", location.Size, capacity)
 	}
 }
+
+func TestLargeImageAndBackupFileSizes(t *testing.T) {
+	// ISO 镜像和备份文件大小均使用 int64 字节数，验证超过 2 GiB 的响应值。
+	const fileSize int64 = 5368709120
+
+	var media OSMediaInfoV2
+	if err := json.Unmarshal([]byte(`{"FileSize":5368709120}`), &media); err != nil {
+		t.Fatalf("unmarshal OS media response: %v", err)
+	}
+	if media.FileSize == nil || *media.FileSize != fileSize {
+		t.Fatalf("OS media file size = %v, want %d", media.FileSize, fileSize)
+	}
+
+	var backup DBSBackupInfo
+	if err := json.Unmarshal([]byte(`{"Size":5368709120}`), &backup); err != nil {
+		t.Fatalf("unmarshal backup response: %v", err)
+	}
+	if backup.Size == nil || *backup.Size != fileSize {
+		t.Fatalf("backup size = %v, want %d", backup.Size, fileSize)
+	}
+}
